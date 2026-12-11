@@ -1,0 +1,40 @@
+start: declaration* value
+
+declaration: "def" NAME ":=" value
+
+?value: number
+      | string
+      | array
+      | expression
+
+number: NUMBER
+string: STRING
+
+array: "(" [value ("," value)*] ")"
+
+expression: "@{" operation "}"
+
+?operation: add
+          | sort
+          | power
+
+add: "+" operand operand
+sort: "sort" operand
+power: "pow" operand operand
+
+?operand: value
+        | constant
+        | integer
+
+constant: NAME
+integer: INTEGER
+
+NUMBER: /[+-]?\d+\.\d+/
+INTEGER: /[+-]?\d+(?![\d.])/
+NAME: /[a-z]+/
+STRING: /'[^'\r\n]*'/
+
+%ignore /#[^\r\n]*/
+%ignore /--\[\[[\s\S]*?\]\]/
+%import common.WS
+%ignore WS
