@@ -1,0 +1,19 @@
+--[[
+Game configuration
+Player settings
+]]
+
+def health := 100.0
+def bonus := 25.0
+def damage := 10.0
+def scores := (350.0, 100.0, 250.0)
+
+(
+    'Computer game',
+    (
+        'Player',
+        ('Health', @{+ health bonus}),
+        ('Damage', @{pow damage 2.0})
+    ),
+    ('Scores', @{sort scores})
+)

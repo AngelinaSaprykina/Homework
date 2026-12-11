@@ -1,0 +1,13 @@
+# Настройки интернет-магазина
+
+def price := 1500.0
+def delivery := 300.0
+def prices := (2500.0, 1000.0, 1500.0)
+
+(
+    'Online shop',
+    ('Product price', @{+ price 0.0}),
+    ('Delivery', @{+ delivery 0.0}),
+    ('Total price', @{+ price delivery}),
+    ('Sorted prices', @{sort prices})
+)
